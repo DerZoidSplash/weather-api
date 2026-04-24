@@ -1,0 +1,70 @@
+body {
+    margin: 0;
+    overflow: hidden;
+}
+
+.weather-content {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.weather-visual {
+    position: relative;
+    display: inline-block;
+}
+
+.weather-visual:hover {
+    transform: scale(1.05) translateY(-8px);
+    filter: brightness(1.1);
+}
+
+.weather-visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px #00000066;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.weather-visual:hover::after {
+    opacity: 1;
+}
+
+#weather-img {
+    width: 500px;
+    max-width: 80vw;
+    height: auto;
+    display: block;
+    z-index: 2;
+}
+
+#temp {
+    position: absolute;
+    top: 88%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5rem;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    color: #574123;
+    z-index: 2;
+}
+
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -2;
+    min-width: 100%;
+    min-height: 100%;
+}
